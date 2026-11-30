@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { StoreProvider } from '../store/StoreProvider';
 import { AppProvider } from '../context/AppContext';
 import { AppShell } from '../components/shell/AppShell';
 
@@ -28,9 +29,11 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#faf8ff] text-[#131b2e] antialiased selection:bg-indigo-500 selection:text-white">
-        <AppProvider>
-          <AppShell>{children}</AppShell>
-        </AppProvider>
+        <StoreProvider>
+          <AppProvider>
+            <AppShell>{children}</AppShell>
+          </AppProvider>
+        </StoreProvider>
       </body>
     </html>
   );
