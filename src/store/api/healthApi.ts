@@ -10,3 +10,4 @@ export const healthApi = baseApi.injectEndpoints({
 });
 
 export const { useGetHealthQuery } = healthApi;
+
